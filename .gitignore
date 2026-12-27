@@ -1,3 +1,5 @@
 .DS_Store
 .vercel
 .env*
+agent/reports/
+agent/__pycache__/
