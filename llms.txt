@@ -1,0 +1,39 @@
+# LBRL.engineering
+
+**High-performance data engineering**
+
+We'd rather tell you what we've actually built than give you a pitch nobody understands.
+
+- Built and ran one of the largest ClickHouse deployments in production (at Tinybird), including maintaining a private fork.
+- Operated real-time production workloads for Vercel, Canva, Inditex, and other large-scale teams.
+- Moved hundreds of customers from batch pipelines to real-time data processing.
+
+## What we do
+
+- **Design and build high-performance data infrastructure.** Call us if you want to move off a batch pipeline and don't know where to start.
+- **Optimize existing data workloads and infra costs.** We're paid a percentage of what we save you. Call us if your ClickHouse bill is growing fast.
+- **Build agents that work directly on your data stack** to handle design, query and storage optimization, and day-to-day complexity.
+
+## What we believe
+
+- Data is software—like DNA, it carries its own instructions.
+- Data must serve a purpose.
+- Data about data is as important as data.
+- Every byte/dollar counts.
+- Waiting for an answer is not acceptable.
+
+## Some things we wrote
+
+- [I've operated petabyte-scale ClickHouse clusters for 5 years](https://www.tinybird.co/blog/what-i-learned-operating-clickhouse)
+- [Why we maintain a ClickHouse fork at Tinybird](https://www.tinybird.co/blog/why-we-maintain-a-clickhouse-fork-at-tinybird)
+- [How to ingest 1 billion rows per second in ClickHouse](https://www.tinybird.co/blog/1b-rows-per-second-clickhouse)
+- [Flink's 95% problem](https://www.tinybird.co/blog/flink-is-95-problem)
+- [How we processed 12 trillion rows during Black Friday](https://www.tinybird.co/blog/how-we-setup-real-time-analytics-service-to-process-12-trillion-rows-during-black-friday)
+- [Learnings after 4 years working with +50 companies on data engineering projects](https://javisantana.com/2024/11/30/learnings-after-4-years-data-eng.html)
+- [Principles of data engineering](https://javisantana.com/fastdata/principles-of-data-engineering.html)
+- [40 things I learned about data](https://javisantana.com/fastdata/40-things-I-learned-about-data.html)
+- [Building a simple SQL Agent from Scratch](https://javisantana.com/2025/01/25/sql-agent.html)
+
+---
+
+Working on a hard data problem? Reach us at j@lbrl.engineering.
