@@ -495,7 +495,7 @@
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero" data-analytics-section="hero">
         <h1>LBRL<span class="h1-muted">.engineering</span></h1>
         <p class="hero-tagline">High-performance data engineering</p>
         <p class="hero-sub">
@@ -518,7 +518,7 @@
         </ul>
       </section>
 
-      <section class="block" id="what-we-do">
+      <section class="block" id="what-we-do" data-analytics-section="what-we-do">
         <div class="sec-head">
           <h2>What we do</h2>
           <span class="sec-idx">01 / services</span>
@@ -550,7 +550,7 @@
         </div>
       </section>
 
-      <section class="block" id="what-we-believe">
+      <section class="block" id="what-we-believe" data-analytics-section="what-we-believe">
         <div class="sec-head">
           <h2>What we believe</h2>
           <span class="sec-idx">02 / principles</span>
@@ -579,7 +579,7 @@
         </ol>
       </section>
 
-      <section class="block" id="writing">
+      <section class="block" id="writing" data-analytics-section="writing">
         <div class="sec-head">
           <h2>Some things we wrote</h2>
           <span class="sec-idx">03 / writing</span>
@@ -660,7 +660,7 @@
         </ol>
       </section>
 
-      <section class="contact-band" id="contact">
+      <section class="contact-band" id="contact" data-analytics-section="contact">
         <p class="contact-lead">
           Working on a hard data problem? Reach us at <a href="mailto:j@lbrl.engineering">j@lbrl.engineering</a>.
         </p>
@@ -674,7 +674,7 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-analytics-section="footer">
       <span>&copy; 2026 LBRL.engineering</span>
       <div class="footer-right">
         <a href="mailto:j@lbrl.engineering">j@lbrl.engineering</a>
@@ -688,6 +688,11 @@
   <script>
     (function () {
       var email = "j@lbrl.engineering";
+      function trackEv(name, data) {
+        if (window.analytics && typeof window.analytics.track === "function") {
+          window.analytics.track(name, data);
+        }
+      }
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           return navigator.clipboard.writeText(text);
@@ -713,6 +718,8 @@
       document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
         var label = btn.textContent;
         btn.addEventListener("click", function () {
+          var sec = btn.closest && btn.closest("[data-analytics-section]");
+          trackEv("copy_email", { section: sec ? sec.dataset.analyticsSection : "other" });
           copyText(email).then(function () {
             btn.textContent = "copied";
             btn.classList.add("copied");
@@ -725,7 +732,25 @@
           });
         });
       });
+
+      document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+        a.addEventListener("click", function () {
+          var sec = a.closest && a.closest("[data-analytics-section]");
+          trackEv("email_click", { section: sec ? sec.dataset.analyticsSection : "other" });
+        });
+      });
+
+      document.querySelectorAll(".guide-row").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var titleEl = a.querySelector(".g-title");
+          trackEv("writing_click", {
+            title: titleEl ? titleEl.textContent.trim() : "",
+            url: a.href
+          });
+        });
+      });
     })();
   </script>
+  <script defer src="https://sql.engineering/tracking.js" data-key="wk_b2b182534ff5fcc94488554204ec35cb"></script>
 </body>
 </html>
