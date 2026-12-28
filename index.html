@@ -144,7 +144,13 @@
       font-size: clamp(140px, 25cqi, 240px);
       line-height: 0.82;
       letter-spacing: -0.095em;
+      white-space: nowrap;
       color: var(--ink);
+    }
+    .hero h1 .l-rev {
+      display: inline-block;
+      transform: scaleX(-1);
+      margin-left: 0.075em;
     }
     .hero-def {
       margin: 4px 0 0;
@@ -592,7 +598,7 @@
       header.top { flex-wrap: wrap; gap: 12px 18px; padding: 20px 0 16px; }
       nav.mainnav { gap: 8px 14px; font-size: 12px; }
       .hero { padding-top: 36px; }
-      .hero h1 { font-size: 44.5cqi; }
+      .hero h1 { font-size: 44cqi; }
       .hero-tagline { margin-top: 22px; }
       .hero-sub { margin-top: 28px; }
       section.block { margin-top: 52px; padding-top: 28px; }
@@ -628,7 +634,7 @@
 
     <main>
       <section class="hero" data-analytics-section="hero">
-        <h1>LBRL</h1>
+        <h1>LBR<span class="l-rev">L</span></h1>
         <p class="hero-def"><span class="pron" aria-label="pronounced lebrel">/le&#x02C8;b&#x027E;el/</span> &mdash; Light-framed, fast, and stubbornly persistent</p>
         <p class="hero-tagline">An independent data engineering lab solving hard production problems while building the next generation data infrastructure.</p>
         <p class="hero-sub">
