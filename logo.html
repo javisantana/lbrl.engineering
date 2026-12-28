@@ -1,0 +1,1536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F7F4" id="meta-theme-color">
+  <title>LBRL — Logo</title>
+  <meta name="description" content="Animated monochrome LBR⅃ wordmark assembled one piece at a time from 51 classic 4-cell Game Boy Tetris tetrominoes.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F6F7F4;
+      --surface: #FFFFFF;
+      --surface-2: #ECEEE9;
+      --ink: #0A0F0C;
+      --ink-2: #3A403C;
+      --muted: #5F6662;
+      --line: #E3E6E1;
+      --line-2: #C9CEC7;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #0A0F0C;
+      --surface: #111613;
+      --surface-2: #1A201C;
+      --ink: #F6F7F4;
+      --ink-2: #C9CEC7;
+      --muted: #848C87;
+      --line: #232A25;
+      --line-2: #3A423D;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 13px/1.6 var(--mono);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line-2);
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    a:hover { text-decoration-color: var(--ink); }
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+    ::selection { background: var(--ink); color: var(--paper); }
+
+    .page {
+      width: 100%;
+      max-width: 1020px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 0 40px 36px;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+
+    /* Header */
+    header.top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 22px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .back-link svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .back-link .name {
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    .back-link .arrow {
+      color: var(--muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .back-link:hover .arrow {
+      color: var(--ink);
+      transform: translateX(-2px);
+    }
+    .header-meta {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Main stage */
+    main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px 0 18px;
+    }
+
+    .stage {
+      min-width: 0;
+      max-width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .hud-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--ink);
+      display: inline-block;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
+    }
+    .status-dot.paused {
+      background: transparent;
+      border: 1px solid var(--muted);
+    }
+    .status-text strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Classic Game Boy NEXT piece box */
+    .next-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+    }
+    .next-label {
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .next-box {
+      width: 48px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+    }
+    canvas#next-canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .tally {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px 11px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .tally-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      color: var(--muted);
+      transition: color 0.12s ease;
+    }
+    .tally-item.active {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .tally-item .t-sep {
+      opacity: 0.45;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      background: var(--paper);
+      transition: background-color 0.2s ease;
+    }
+    canvas#logo-canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Controls bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 11px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px;
+      line-height: 1;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .ctrl-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .ctrl-btn.is-dim {
+      opacity: 0.48;
+    }
+    .ctrl-btn[aria-pressed="true"],
+    .ctrl-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+      opacity: 1;
+    }
+    .ctrl-btn .sq {
+      width: 6px;
+      height: 6px;
+      border: 1px solid currentColor;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .ctrl-btn[aria-pressed="true"] .sq {
+      background: currentColor;
+    }
+
+    .seg {
+      display: inline-flex;
+      align-items: center;
+    }
+    .seg .ctrl-btn {
+      margin-left: -1px;
+    }
+    .seg .ctrl-btn:first-child {
+      margin-left: 0;
+    }
+    .seg .ctrl-btn:hover,
+    .seg .ctrl-btn.is-active {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Editorial caption */
+    .caption {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 32px;
+    }
+    .caption-def {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .caption-def .pron {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-style: normal;
+      font-size: 12.5px;
+      letter-spacing: 0.01em;
+      margin-right: 0.45em;
+      color: var(--ink-2);
+    }
+    .caption-spec {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer.site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer.site-footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--line-2);
+      text-underline-offset: 3px;
+    }
+    .keys-hint {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 780px) {
+      .stage-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .tally {
+        justify-content: flex-start;
+      }
+      .keys-hint { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 0 14px 24px; }
+      header.top { padding: 16px 0 13px; gap: 6px 12px; }
+      .header-meta { font-size: 11px; white-space: normal; }
+      main { padding: 16px 0 14px; }
+      .stage-bar { padding: 9px 12px; }
+      .hud-left { gap: 10px; }
+      .next-wrap { padding-left: 10px; gap: 6px; }
+      .tally {
+        font-size: 10.5px;
+        gap: 4px 8px;
+      }
+      .controls {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .ctrl-btn {
+        height: 29px;
+        padding: 0 9px;
+        font-size: 11.5px;
+      }
+      .caption { margin-top: 14px; gap: 6px; }
+      .caption-def { font-size: 14px; }
+      .caption-spec { font-size: 11px; line-height: 1.55; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="back-link" href="/">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          <rect x="2" y="2" width="14" height="14"/>
+          <line x1="6.7" y1="2" x2="6.7" y2="16"/>
+          <line x1="11.3" y1="2" x2="11.3" y2="16"/>
+          <line x1="6.7" y1="9" x2="16" y2="9"/>
+        </svg>
+        <span class="arrow" aria-hidden="true">&larr;</span>
+        <span class="name">lbrl.engineering</span>
+      </a>
+      <span class="header-meta">logo / 31&times;22 well &middot; 51 tetrominoes</span>
+    </header>
+
+    <main>
+      <section class="stage" aria-label="Animated LBRL Game Boy Tetris logo">
+        <div class="stage-bar">
+          <div class="hud-left">
+            <div class="status-group">
+              <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+              <span class="status-text" id="status-text">building &middot; <strong>00</strong>/51</span>
+            </div>
+            <div class="next-wrap" aria-label="Next tetromino preview">
+              <span class="next-label">next</span>
+              <div class="next-box">
+                <canvas id="next-canvas" width="40" height="20"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="tally" id="tally" aria-label="Tetromino piece counts">
+            <span class="tally-item" data-piece="I">I<span class="t-sep">&middot;</span><span class="t-val">0</span>/6</span>
+            <span class="tally-item" data-piece="O">O<span class="t-sep">&middot;</span><span class="t-val">0</span>/7</span>
+            <span class="tally-item" data-piece="T">T<span class="t-sep">&middot;</span><span class="t-val">0</span>/8</span>
+            <span class="tally-item" data-piece="S">S<span class="t-sep">&middot;</span><span class="t-val">0</span>/7</span>
+            <span class="tally-item" data-piece="Z">Z<span class="t-sep">&middot;</span><span class="t-val">0</span>/6</span>
+            <span class="tally-item" data-piece="J">J<span class="t-sep">&middot;</span><span class="t-val">0</span>/9</span>
+            <span class="tally-item" data-piece="L">L<span class="t-sep">&middot;</span><span class="t-val">0</span>/8</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvas-wrap" title="Click to pause, resume, or replay">
+          <canvas
+            id="logo-canvas"
+            role="img"
+            aria-label="Monochrome LBR⅃ wordmark (with horizontally mirrored final L) assembled one piece at a time from 51 classic 1989 Game Boy Tetris tetrominoes"
+          ></canvas>
+        </div>
+
+        <div class="controls" role="toolbar" aria-label="Animation controls">
+          <div class="ctrl-group">
+            <button type="button" class="ctrl-btn" id="btn-replay">replay</button>
+            <button type="button" class="ctrl-btn" id="btn-pause" aria-pressed="false">pause</button>
+            <div class="seg" role="group" aria-label="Playback speed">
+              <button type="button" class="ctrl-btn is-active" data-speed="1">1x</button>
+              <button type="button" class="ctrl-btn" data-speed="2">2x</button>
+              <button type="button" class="ctrl-btn" data-speed="4">fast</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <button type="button" class="ctrl-btn" id="btn-pieces" aria-pressed="false">
+              <span class="sq" aria-hidden="true"></span>
+              <span>show pieces</span>
+            </button>
+            <button type="button" class="ctrl-btn" id="btn-invert" aria-pressed="false">
+              <span class="sq" aria-hidden="true"></span>
+              <span>invert</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="caption">
+        <p class="caption-def"><span class="pron" aria-label="pronounced lebrel">/le&#x02C8;b&#x027E;el/</span> &mdash; Light-framed, fast, and stubbornly persistent</p>
+        <p class="caption-spec">204 cells &middot; 51 exact 4-cell tetrominoes &middot; 8&times;8 DMG monochrome tiles &middot; sequential drop</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="/">&larr; lbrl.engineering</a>
+      <span class="keys-hint">space pause &middot; r replay &middot; p pieces &middot; i invert</span>
+      <span>&copy; 2026 LBRL.engineering</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 31 x 10 monochrome wordmark LBR⅃ sitting flush on the bottom floor of a 31 x 22 Tetris well
+      // (12 empty drop rows above the 10-row logo). Strictly ONE piece active at any instant:
+      // spawns at the top of the well, snaps in discrete 90° turns & 1-cell horizontal shifts,
+      // drops straight down to lock onto the floor or locked support, then spawns the NEXT piece.
+      var GRID_W = 31;
+      var GRID_H = 10;
+      var TOP_ROWS = 12;
+      var WELL_ROWS = TOP_ROWS + GRID_H; // 22 rows total
+
+      // Brisk sequential speed-Tetris timings (~10.4s at 1x, ~5.2s at 2x, ~2.6s at fast 4x)
+      var ENTER_DUR = 0.026;
+      var ROT_DUR = 0.032;
+      var SLIDE_DUR = 0.024;
+      var DROP_STEP_BASE = 0.0085;
+      var HOLD_BEFORE_FUSE = 0.9;
+      var FUSE_DUR = 0.75;
+      var LOCK_FLASH_DUR = 0.16;
+
+      // Format: [type, [[x,y], ...], pivotIdx, spawnDx, discreteRotSeq, spawnTimeSec]
+      var RAW_PIECES = [
+        ["T", [[0, 9], [1, 8], [1, 9], [2, 9]], 1, 1, [1, 0], 0.0],
+        ["L", [[8, 9], [9, 9], [10, 8], [10, 9]], 1, 1, [3, 0], 0.219],
+        ["L", [[21, 9], [22, 9], [23, 8], [23, 9]], 1, -2, [1, 0], 0.4454],
+        ["J", [[25, 8], [25, 9], [26, 9], [27, 9]], 2, 2, [2, 1, 0], 0.6884],
+        ["S", [[12, 9], [13, 8], [13, 9], [14, 8]], 1, -2, [3, 0], 0.9634],
+        ["L", [[3, 9], [4, 9], [5, 8], [5, 9]], 1, -2, [1, 0], 1.199],
+        ["T", [[28, 9], [29, 8], [29, 9], [30, 9]], 1, -1, [3, 0], 1.442],
+        ["J", [[17, 9], [18, 7], [18, 8], [18, 9]], 2, 2, [2, 1, 0], 1.661],
+        ["Z", [[11, 8], [11, 9], [12, 7], [12, 8]], 0, -2, [1, 0], 1.9211],
+        ["Z", [[16, 8], [16, 9], [17, 7], [17, 8]], 0, 2, [3, 0], 2.1641],
+        ["I", [[7, 6], [7, 7], [7, 8], [7, 9]], 1, 2, [1, 0], 2.3997],
+        ["J", [[2, 7], [2, 8], [3, 8], [4, 8]], 2, -1, [3, 0], 2.6352],
+        ["L", [[26, 8], [27, 8], [28, 7], [28, 8]], 1, 1, [1, 0], 2.8542],
+        ["S", [[21, 8], [22, 7], [22, 8], [23, 7]], 1, -2, [2, 1, 0], 3.0732],
+        ["O", [[8, 7], [8, 8], [9, 7], [9, 8]], 0, 2, [0], 3.3259],
+        ["Z", [[0, 7], [0, 8], [1, 6], [1, 7]], 0, 2, [1, 0], 3.5369],
+        ["O", [[13, 6], [13, 7], [14, 6], [14, 7]], 0, -2, [0], 3.7725],
+        ["L", [[16, 6], [16, 7], [17, 6], [18, 6]], 2, 2, [2, 1, 0], 3.9761],
+        ["I", [[30, 5], [30, 6], [30, 7], [30, 8]], 1, -2, [1, 0], 4.2213],
+        ["T", [[21, 5], [21, 6], [21, 7], [22, 6]], 1, -2, [3, 0], 4.4494],
+        ["Z", [[7, 5], [8, 5], [8, 6], [9, 6]], 1, 2, [1, 0], 4.6701],
+        ["S", [[28, 5], [28, 6], [29, 6], [29, 7]], 1, 0, [3, 0], 4.8834],
+        ["J", [[18, 5], [19, 5], [20, 5], [20, 6]], 1, 1, [1, 0], 5.0709],
+        ["T", [[11, 5], [12, 4], [12, 5], [12, 6]], 0, -2, [2, 1, 0], 5.2676],
+        ["S", [[1, 4], [1, 5], [2, 5], [2, 6]], 1, 0, [3, 0], 5.5054],
+        ["O", [[16, 4], [16, 5], [17, 4], [17, 5]], 0, 2, [0], 5.6856],
+        ["S", [[9, 5], [10, 4], [10, 5], [11, 4]], 1, 0, [3, 0], 5.8742],
+        ["I", [[0, 3], [0, 4], [0, 5], [0, 6]], 1, 2, [2, 1, 0], 6.0469],
+        ["I", [[18, 4], [19, 4], [20, 4], [21, 4]], 1, 0, [1, 0], 6.2699],
+        ["Z", [[29, 4], [29, 5], [30, 3], [30, 4]], 0, -2, [3, 0], 6.4426],
+        ["J", [[13, 3], [13, 4], [13, 5], [14, 3]], 1, -2, [1, 0], 6.6484],
+        ["S", [[21, 2], [21, 3], [22, 3], [22, 4]], 1, -2, [3, 0], 6.8616],
+        ["L", [[7, 4], [8, 4], [9, 3], [9, 4]], 1, 2, [1, 0], 7.06],
+        ["T", [[1, 3], [2, 2], [2, 3], [2, 4]], 0, 0, [2, 1, 0], 7.2658],
+        ["T", [[28, 2], [28, 3], [28, 4], [29, 3]], 1, 0, [3, 0], 7.4556],
+        ["J", [[16, 2], [16, 3], [17, 3], [18, 3]], 2, 2, [1, 0], 7.6209],
+        ["S", [[7, 3], [8, 2], [8, 3], [9, 2]], 1, 2, [3, 0], 7.8192],
+        ["T", [[22, 2], [23, 1], [23, 2], [23, 3]], 0, -2, [2, 1, 0], 8.0102],
+        ["L", [[11, 1], [12, 1], [12, 2], [12, 3]], 2, -2, [1, 0], 8.2257],
+        ["Z", [[16, 1], [17, 1], [17, 2], [18, 2]], 1, 2, [3, 0], 8.4166],
+        ["O", [[13, 1], [13, 2], [14, 1], [14, 2]], 0, -2, [0], 8.6001],
+        ["O", [[0, 1], [0, 2], [1, 1], [1, 2]], 0, 2, [0], 8.7665],
+        ["J", [[29, 2], [30, 0], [30, 1], [30, 2]], 2, -2, [1, 0], 8.9329],
+        ["L", [[18, 1], [19, 1], [20, 0], [20, 1]], 1, 1, [2, 1, 0], 9.1164],
+        ["T", [[8, 1], [9, 0], [9, 1], [10, 1]], 1, 1, [3, 0], 9.3153],
+        ["O", [[21, 0], [21, 1], [22, 0], [22, 1]], 0, -2, [0], 9.4748],
+        ["J", [[7, 0], [7, 1], [7, 2], [8, 0]], 1, 2, [3, 0], 9.6337],
+        ["O", [[28, 0], [28, 1], [29, 0], [29, 1]], 0, 0, [0], 9.8172],
+        ["J", [[0, 0], [1, 0], [2, 0], [2, 1]], 1, 1, [1, 0], 9.9431],
+        ["I", [[16, 0], [17, 0], [18, 0], [19, 0]], 1, 2, [3, 0], 10.1026],
+        ["I", [[10, 0], [11, 0], [12, 0], [13, 0]], 1, -2, [1, 0], 10.2712]
+      ];
+
+      // =====================================================================
+      // Authentic 1989 Game Boy (DMG) Tetris 8x8 Monochrome Pixel-Art Tiles
+      // 4 strictly monochrome neutral shades: 0=white, 1=light gray, 2=dark gray, 3=ink black
+      // =====================================================================
+      var GB_TILES = {
+        // O: classic hollow double-frame box
+        O: [
+          "33333333",
+          "30000003",
+          "30333303",
+          "30300303",
+          "30300303",
+          "30333303",
+          "30000003",
+          "33333333"
+        ],
+        // T: classic 3D beveled pyramid brick with crisp white specular dot
+        T: [
+          "33333333",
+          "30000023",
+          "30111223",
+          "30100123",
+          "30101123",
+          "30111223",
+          "32222223",
+          "33333333"
+        ],
+        // S: classic light-outlined square with bold black inner ring & 2x2 white core
+        S: [
+          "33333333",
+          "30011113",
+          "30333313",
+          "31300313",
+          "31300323",
+          "31333323",
+          "31112223",
+          "33333333"
+        ],
+        // Z: classic dark dense block with 2x2 black center & white top-left highlight pixel
+        Z: [
+          "33333333",
+          "30122223",
+          "31222223",
+          "32233223",
+          "32233223",
+          "32222223",
+          "32222223",
+          "33333333"
+        ],
+        // J: classic dark-beveled pixel block with bright top-left L-highlight & 2x2 light center
+        J: [
+          "33333333",
+          "30000023",
+          "30222223",
+          "30211223",
+          "30211223",
+          "30222223",
+          "32222223",
+          "33333333"
+        ],
+        // L: classic light beveled pixel block with white highlight & crisp black inner corner pixel
+        L: [
+          "33333333",
+          "30011113",
+          "30111123",
+          "31111123",
+          "31111123",
+          "31111323",
+          "31222223",
+          "33333333"
+        ],
+        // I: classic Game Boy segmented bar (horizontal left/mid/right; vertical transposed below)
+        I_HL: [
+          "33333333",
+          "30000000",
+          "30111111",
+          "30111111",
+          "30111111",
+          "30111111",
+          "32222222",
+          "33333333"
+        ],
+        I_HM: [
+          "33333333",
+          "20000000",
+          "21111111",
+          "21111111",
+          "21111111",
+          "21111111",
+          "22222222",
+          "33333333"
+        ],
+        I_HR: [
+          "33333333",
+          "20000023",
+          "21111123",
+          "21111123",
+          "21111123",
+          "21111123",
+          "22222223",
+          "33333333"
+        ]
+      };
+
+      function transpose8(mat) {
+        var out = [];
+        for (var c = 0; c < 8; c++) {
+          var row = "";
+          for (var r = 0; r < 8; r++) row += mat[r][c];
+          out.push(row);
+        }
+        return out;
+      }
+      GB_TILES.I_VT = transpose8(GB_TILES.I_HL);
+      GB_TILES.I_VM = transpose8(GB_TILES.I_HM);
+      GB_TILES.I_VB = transpose8(GB_TILES.I_HR);
+
+      // Canonical upright shapes for the Game Boy NEXT preview box
+      var NEXT_SHAPES = {
+        I: [[0, 0], [1, 0], [2, 0], [3, 0]],
+        O: [[0, 0], [1, 0], [0, 1], [1, 1]],
+        T: [[0, 0], [1, 0], [2, 0], [1, 1]],
+        S: [[1, 0], [2, 0], [0, 1], [1, 1]],
+        Z: [[0, 0], [1, 0], [1, 1], [2, 1]],
+        J: [[0, 0], [0, 1], [1, 1], [2, 1]],
+        L: [[2, 0], [0, 1], [1, 1], [2, 1]]
+      };
+
+      function getTileKey(type, cells, idx) {
+        if (type !== "I") return type;
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (var i = 0; i < cells.length; i++) {
+          if (cells[i][0] < minX) minX = cells[i][0];
+          if (cells[i][0] > maxX) maxX = cells[i][0];
+          if (cells[i][1] < minY) minY = cells[i][1];
+          if (cells[i][1] > maxY) maxY = cells[i][1];
+        }
+        var c = cells[idx];
+        if (minY === maxY) {
+          if (c[0] === minX) return "I_HL";
+          if (c[0] === maxX) return "I_HR";
+          return "I_HM";
+        }
+        if (c[1] === minY) return "I_VT";
+        if (c[1] === maxY) return "I_VB";
+        return "I_VM";
+      }
+
+      // Exact discrete 90° integer rotation around an integer pivot cell
+      function rot90Cells(cells, pivot, steps) {
+        var px = pivot[0], py = pivot[1];
+        var cur = cells.map(function (c) { return [c[0], c[1]]; });
+        var n = ((steps % 4) + 4) % 4;
+        for (var s = 0; s < n; s++) {
+          cur = cur.map(function (c) {
+            return [px - (c[1] - py), py + (c[0] - px)];
+          });
+        }
+        return cur;
+      }
+
+      function computeOuterEdges(cells) {
+        var set = {};
+        for (var i = 0; i < cells.length; i++) {
+          set[cells[i][0] + "," + cells[i][1]] = true;
+        }
+        var outer = [];
+        for (var j = 0; j < cells.length; j++) {
+          var x = cells[j][0], y = cells[j][1];
+          if (!set[x + "," + (y - 1)]) outer.push([x, y, x + 1, y]);
+          if (!set[x + "," + (y + 1)]) outer.push([x, y + 1, x + 1, y + 1]);
+          if (!set[(x - 1) + "," + y]) outer.push([x, y, x, y + 1]);
+          if (!set[(x + 1) + "," + y]) outer.push([x + 1, y, x + 1, y + 1]);
+        }
+        return outer;
+      }
+
+      // Generate exact discrete grid-quantized Tetris keyframe sequence (strictly sequential!)
+      function buildSeqFrames(cells, pivot, dx0, rotSeq) {
+        var firstRot = rot90Cells(cells, pivot, rotSeq[0]);
+        var firstMinY = Infinity;
+        for (var i = 0; i < firstRot.length; i++) {
+          if (firstRot[i][1] < firstMinY) firstMinY = firstRot[i][1];
+        }
+        // Spawn cleanly at row 0 of the 22-row well (y_min = -TOP_ROWS = -12)
+        var curDy = -TOP_ROWS - firstMinY;
+        var curDx = dx0;
+        var frames = [];
+        var tAcc = 0;
+
+        function emit(r, dx, dy, dur, phase) {
+          var rc = rot90Cells(cells, pivot, r);
+          var shifted = rc.map(function (c) { return [c[0] + dx, c[1] + dy]; });
+          frames.push({
+            cells: shifted,
+            t0: tAcc,
+            t1: tAcc + dur,
+            phase: phase
+          });
+          tAcc += dur;
+        }
+
+        // Step 0: Spawn right at top row of the game board
+        emit(rotSeq[0], curDx, curDy, ENTER_DUR, "enter");
+
+        // Snappy discrete 90° rotation snaps near top of well
+        for (var ri = 1; ri < rotSeq.length; ri++) {
+          var rNext = rotSeq[ri];
+          curDy += 1;
+          var rcNext = rot90Cells(cells, pivot, rNext);
+          while (true) {
+            var minN = Infinity, maxN = -Infinity;
+            for (var k = 0; k < rcNext.length; k++) {
+              var ny = rcNext[k][1] + curDy;
+              if (ny < minN) minN = ny;
+              if (ny > maxN) maxN = ny;
+            }
+            if (minN < -TOP_ROWS) { curDy += 1; continue; }
+            if (maxN >= 0) { curDy -= 1; continue; }
+            break;
+          }
+          emit(rNext, curDx, curDy, ROT_DUR, "rotate");
+        }
+
+        // Quick discrete 1-cell horizontal shifts into target column
+        while (curDx !== 0) {
+          curDx += curDx > 0 ? -1 : 1;
+          var maxYCur = -Infinity;
+          for (var s = 0; s < cells.length; s++) {
+            if (cells[s][1] + curDy > maxYCur) maxYCur = cells[s][1] + curDy;
+          }
+          if (maxYCur <= -4) curDy += 1;
+          emit(0, curDx, curDy, SLIDE_DUR, "slide");
+        }
+
+        // Fast discrete row-by-row vertical drop straight down to target row (dy === 0)
+        var totalRows = -curDy;
+        var stepI = 0;
+        while (curDy < 0) {
+          curDy += 1;
+          stepI += 1;
+          if (curDy === 0) break;
+          var frac = stepI / Math.max(1, totalRows);
+          var dur = DROP_STEP_BASE * (1.15 - 0.55 * frac);
+          emit(0, 0, curDy, dur, "drop");
+        }
+
+        return { frames: frames, totalDur: tAcc };
+      }
+
+      var pieces = RAW_PIECES.map(function (raw, id) {
+        var type = raw[0];
+        var cells = raw[1];
+        var pivot = cells[raw[2]];
+        var dx0 = raw[3];
+        var rotSeq = raw[4];
+        var spawn = raw[5];
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        var tileKeys = [];
+        for (var i = 0; i < cells.length; i++) {
+          var cx = cells[i][0], cy = cells[i][1];
+          if (cx < minX) minX = cx;
+          if (cx > maxX) maxX = cx;
+          if (cy < minY) minY = cy;
+          if (cy > maxY) maxY = cy;
+          tileKeys.push(getTileKey(type, cells, i));
+        }
+        var built = buildSeqFrames(cells, pivot, dx0, rotSeq);
+        return {
+          id: id,
+          type: type,
+          cells: cells,
+          tileKeys: tileKeys,
+          minX: minX,
+          maxX: maxX,
+          minY: minY,
+          maxY: maxY,
+          spawn: spawn,
+          land: spawn + built.totalDur,
+          frames: built.frames,
+          outer: computeOuterEdges(cells)
+        };
+      });
+
+      var TOTAL_BUILD = pieces[pieces.length - 1].land;
+
+      // DOM elements
+      var canvas = document.getElementById("logo-canvas");
+      var ctx = canvas.getContext("2d");
+      var nextCanvas = document.getElementById("next-canvas");
+      var nextCtx = nextCanvas.getContext("2d");
+      var canvasWrap = document.getElementById("canvas-wrap");
+      var statusDot = document.getElementById("status-dot");
+      var statusText = document.getElementById("status-text");
+      var btnReplay = document.getElementById("btn-replay");
+      var btnPause = document.getElementById("btn-pause");
+      var btnPieces = document.getElementById("btn-pieces");
+      var btnInvert = document.getElementById("btn-invert");
+      var speedBtns = Array.prototype.slice.call(document.querySelectorAll("[data-speed]"));
+      var tallyNodes = {};
+      document.querySelectorAll(".tally-item").forEach(function (el) {
+        tallyNodes[el.dataset.piece] = {
+          root: el,
+          val: el.querySelector(".t-val")
+        };
+      });
+      var metaThemeColor = document.getElementById("meta-theme-color");
+
+      var state = {
+        simTime: 0,
+        paused: false,
+        speed: 1,
+        showPieces: false,
+        dark: false,
+        manualSeamVis: 0,
+        lastTs: null,
+        lastStatusKey: "",
+        lastNextKey: ""
+      };
+
+      // Strictly monochrome 4-shade DMG palette (light paper / inverted dark ink)
+      function getPalette() {
+        if (state.dark) {
+          return {
+            outerBg: "#0A0F0C",
+            wellBg: "#111613",
+            wallBg: "#1A201C",
+            wallBrick: "#2A322D",
+            wallBorder: "#C9CEC7",
+            ink: "#F6F7F4",
+            inkRgb: "246, 247, 244",
+            wellRgb: "17, 22, 19",
+            shades: {
+              "0": "#111613",
+              "1": "#58605B",
+              "2": "#AEB4B0",
+              "3": "#F6F7F4"
+            }
+          };
+        }
+        return {
+          outerBg: "#F6F7F4",
+          wellBg: "#FFFFFF",
+          wallBg: "#ECEEE9",
+          wallBrick: "#C8CCC9",
+          wallBorder: "#0A0F0C",
+          ink: "#0A0F0C",
+          inkRgb: "10, 15, 12",
+          wellRgb: "255, 255, 255",
+          shades: {
+            "0": "#FFFFFF",
+            "1": "#C8CCC9",
+            "2": "#666B68",
+            "3": "#0A0F0C"
+          }
+        };
+      }
+
+      // Offscreen pixel-exact tile cache rendered directly at physical `cellPhys x cellPhys`
+      var tileCache = {};
+      var nextTileCache = {};
+
+      function renderTileBitmap(mat, sizePx, shades) {
+        var c = document.createElement("canvas");
+        c.width = sizePx;
+        c.height = sizePx;
+        var g = c.getContext("2d");
+        g.imageSmoothingEnabled = false;
+        for (var py = 0; py < 8; py++) {
+          var y0 = Math.round((py * sizePx) / 8);
+          var y1 = Math.round(((py + 1) * sizePx) / 8);
+          var h = y1 - y0;
+          if (h <= 0) continue;
+          var row = mat[py];
+          for (var px = 0; px < 8; px++) {
+            var x0 = Math.round((px * sizePx) / 8);
+            var x1 = Math.round(((px + 1) * sizePx) / 8);
+            var w = x1 - x0;
+            if (w <= 0) continue;
+            g.fillStyle = shades[row[px]];
+            g.fillRect(x0, y0, w, h);
+          }
+        }
+        return c;
+      }
+
+      function rebuildTileCache() {
+        var pal = getPalette();
+        tileCache = {};
+        nextTileCache = {};
+        var keys = Object.keys(GB_TILES);
+        var nextCellPhys = Math.max(8, Math.round(8 * geom.dpr));
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          tileCache[k] = renderTileBitmap(GB_TILES[k], geom.cellPhys, pal.shades);
+          nextTileCache[k] = renderTileBitmap(GB_TILES[k], nextCellPhys, pal.shades);
+        }
+        // Also configure NEXT preview canvas at exact DPR
+        nextCanvas.style.width = "40px";
+        nextCanvas.style.height = "20px";
+        nextCanvas.width = Math.round(40 * geom.dpr);
+        nextCanvas.height = Math.round(20 * geom.dpr);
+        state.lastNextKey = "";
+      }
+
+      // Physical pixel-snapped Tetris game board geometry
+      var geom = {
+        cssW: 938,
+        cssH: 548,
+        physW: 1876,
+        physH: 1096,
+        dpr: 2,
+        cellPhys: 48,
+        wallPhys: 20,
+        originXPhys: 194,
+        originYPhys: 0 // well top flush at very top edge (y = 0 -> row -TOP_ROWS = -12)
+      };
+
+      function resizeCanvas() {
+        var cssW = Math.max(240, Math.round(canvasWrap.clientWidth || canvasWrap.getBoundingClientRect().width));
+        var dpr = Math.min(window.devicePixelRatio || 1, 3);
+        var isNarrow = cssW < 520;
+        var wallCss = isNarrow ? 6 : 10;
+        var sideMarginCss = isNarrow ? 4 : 16;
+        var maxBoardCssW = cssW - (wallCss + sideMarginCss) * 2;
+        var maxBoardCssH = isNarrow
+          ? Math.round(maxBoardCssW * (WELL_ROWS / GRID_W))
+          : Math.max(360, Math.min(540, (window.innerHeight || 840) - 275));
+
+        var rawCellPhys = Math.floor(
+          Math.min((maxBoardCssW * dpr) / GRID_W, (maxBoardCssH * dpr) / WELL_ROWS)
+        );
+        // Snap to an exact multiple of 8 physical pixels whenever >= 24px so every 8x8 Game Boy pixel is 100% uniform!
+        var cellPhys;
+        if (rawCellPhys >= 24) {
+          cellPhys = Math.floor(rawCellPhys / 8) * 8;
+        } else {
+          cellPhys = Math.max(8, rawCellPhys);
+        }
+
+        var wallPhys = Math.max(Math.round(5 * dpr), Math.round(cellPhys * 0.42));
+        var floorPhys = wallPhys;
+        var botPadPhys = Math.round((isNarrow ? 6 : 10) * dpr);
+
+        var physW = Math.round(cssW * dpr);
+        var wellWPhys = GRID_W * cellPhys;
+        var wellHPhys = WELL_ROWS * cellPhys;
+        var physH = wellHPhys + floorPhys + botPadPhys;
+        var originXPhys = Math.round((physW - wellWPhys) * 0.5);
+        var originYPhys = TOP_ROWS * cellPhys; // row y=0 sits exactly TOP_ROWS cells below top edge!
+
+        geom.cssW = cssW;
+        geom.cssH = physH / dpr;
+        geom.physW = physW;
+        geom.physH = physH;
+        geom.dpr = dpr;
+        geom.cellPhys = cellPhys;
+        geom.wallPhys = wallPhys;
+        geom.floorPhys = floorPhys;
+        geom.originXPhys = originXPhys;
+        geom.originYPhys = originYPhys;
+
+        canvas.style.height = geom.cssH + "px";
+        canvas.width = physW;
+        canvas.height = physH;
+
+        rebuildTileCache();
+      }
+
+      function clamp01(v) {
+        return v < 0 ? 0 : (v > 1 ? 1 : v);
+      }
+
+      // Fuse progress [0 = authentic 8x8 Game Boy pixel tiles, 1 = solid monolithic ink logo]
+      function fuseFactorAtX(gx, t) {
+        if (t < TOTAL_BUILD + HOLD_BEFORE_FUSE) {
+          return 0;
+        }
+        var waveElapsed = t - (TOTAL_BUILD + HOLD_BEFORE_FUSE);
+        var wavePos = (waveElapsed / FUSE_DUR) * (GRID_W + 7);
+        var autoFuse = clamp01((wavePos - gx) / 6.5);
+        autoFuse = autoFuse * autoFuse * (3 - 2 * autoFuse);
+        // When `show pieces` is toggled ON, force tiles visible (fuse -> 0)
+        return autoFuse * (1 - state.manualSeamVis);
+      }
+
+      function getActiveFrame(p, t) {
+        var rel = t - p.spawn;
+        var frames = p.frames;
+        for (var i = 0; i < frames.length; i++) {
+          if (rel < frames[i].t1) return frames[i];
+        }
+        return frames[frames.length - 1];
+      }
+
+      function drawEdgeListPhys(edges, ox, oy, cell) {
+        ctx.beginPath();
+        for (var i = 0; i < edges.length; i++) {
+          var e = edges[i];
+          ctx.moveTo(ox + e[0] * cell, oy + e[1] * cell);
+          ctx.lineTo(ox + e[2] * cell, oy + e[3] * cell);
+        }
+        ctx.stroke();
+      }
+
+      // Draw crisp monochrome Game Boy Tetris well side walls + solid floor (open top, zero gap below row 9!)
+      function drawTetrisWell(pal) {
+        var ox = geom.originXPhys;
+        var wellW = GRID_W * geom.cellPhys;
+        var wellH = WELL_ROWS * geom.cellPhys;
+        var wallW = geom.wallPhys;
+        var floorH = geom.floorPhys;
+        var dpr = geom.dpr;
+        var lw = Math.max(1, Math.round(dpr));
+
+        // Subtle outer stage surround (paper)
+        ctx.fillStyle = pal.outerBg;
+        ctx.fillRect(0, 0, geom.physW, geom.physH);
+
+        // Clean pure game board interior (open at top, flush to bottom floor)
+        ctx.fillStyle = pal.wellBg;
+        ctx.fillRect(ox, 0, wellW, wellH);
+
+        // Left & right monochrome architectural Game Boy brick side walls
+        var lx = ox - wallW;
+        var rx = ox + wellW;
+        ctx.fillStyle = pal.wallBg;
+        ctx.fillRect(lx, 0, wallW, wellH + floorH);
+        ctx.fillRect(rx, 0, wallW, wellH + floorH);
+        // Bottom floor slab flush directly beneath row 9 (y = wellH)
+        ctx.fillRect(lx, wellH, wellW + wallW * 2, floorH);
+
+        // Subtle Game Boy monochrome brick-course mortar lines inside side walls & floor
+        ctx.fillStyle = pal.wallBrick;
+        var brickH = Math.max(Math.round(4 * dpr), Math.round(geom.cellPhys * 0.5));
+        for (var by = brickH; by < wellH + floorH; by += brickH) {
+          ctx.fillRect(lx + lw, by, wallW - lw * 2, lw);
+          ctx.fillRect(rx + lw, by, wallW - lw * 2, lw);
+        }
+        var brickW = Math.max(Math.round(8 * dpr), geom.cellPhys);
+        for (var bx = ox + brickW; bx < ox + wellW; bx += brickW) {
+          ctx.fillRect(bx, wellH + lw, lw, floorH - lw * 2);
+        }
+
+        // Crisp 1px-CSS (dpr-scaled) architectural ink outlines framing the open-top U-well
+        ctx.fillStyle = pal.wallBorder;
+        // Inner vertical well walls (flush along cols 0 and 31)
+        ctx.fillRect(ox - lw, 0, lw, wellH + lw);
+        ctx.fillRect(ox + wellW, 0, lw, wellH + lw);
+        // Inner solid bottom floor line (flush directly beneath row 9!)
+        ctx.fillRect(ox - lw, wellH, wellW + lw * 2, lw);
+        // Outer wall borders
+        ctx.fillRect(lx, 0, lw, wellH + floorH);
+        ctx.fillRect(rx + wallW - lw, 0, lw, wellH + floorH);
+        ctx.fillRect(lx, wellH + floorH - lw, wellW + wallW * 2, lw);
+      }
+
+      // Draw tiny Game Boy NEXT piece preview in top HUD bar using the exact same 8x8 pixel tiles
+      function drawNextPreview(nextPiece) {
+        var key = (nextPiece ? nextPiece.type : "none") + ":" + (state.dark ? "d" : "l");
+        if (key === state.lastNextKey) return;
+        state.lastNextKey = key;
+
+        var pal = getPalette();
+        var w = nextCanvas.width;
+        var h = nextCanvas.height;
+        nextCtx.setTransform(1, 0, 0, 1, 0, 0);
+        nextCtx.imageSmoothingEnabled = false;
+        nextCtx.fillStyle = pal.wellBg;
+        nextCtx.fillRect(0, 0, w, h);
+
+        if (!nextPiece) {
+          // Quiet horizontal dash when build is complete
+          nextCtx.fillStyle = pal.shades["2"];
+          var dashW = Math.round(10 * geom.dpr);
+          var dashH = Math.max(1, Math.round(geom.dpr));
+          nextCtx.fillRect(Math.round((w - dashW) * 0.5), Math.round((h - dashH) * 0.5), dashW, dashH);
+          return;
+        }
+
+        var cells = NEXT_SHAPES[nextPiece.type];
+        var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (var i = 0; i < cells.length; i++) {
+          if (cells[i][0] < minX) minX = cells[i][0];
+          if (cells[i][0] > maxX) maxX = cells[i][0];
+          if (cells[i][1] < minY) minY = cells[i][1];
+          if (cells[i][1] > maxY) maxY = cells[i][1];
+        }
+        var tileSize = Math.max(8, Math.round(8 * geom.dpr));
+        var pw = (maxX - minX + 1) * tileSize;
+        var ph = (maxY - minY + 1) * tileSize;
+        var sx = Math.round((w - pw) * 0.5);
+        var sy = Math.round((h - ph) * 0.5);
+
+        for (var j = 0; j < cells.length; j++) {
+          var tk = getTileKey(nextPiece.type, cells, j);
+          var bmp = nextTileCache[tk];
+          if (bmp) {
+            nextCtx.drawImage(bmp, sx + (cells[j][0] - minX) * tileSize, sy + (cells[j][1] - minY) * tileSize);
+          }
+        }
+      }
+
+      function drawFrame(t) {
+        var pal = getPalette();
+        var cell = geom.cellPhys;
+        var ox = geom.originXPhys;
+        var oy = geom.originYPhys;
+        var dpr = geom.dpr;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+
+        // 1. Draw the authentic 31x22 monochrome Tetris game board / well
+        drawTetrisWell(pal);
+
+        var isComplete = t >= TOTAL_BUILD;
+        var postCompleteFade = isComplete ? clamp01(1 - (t - TOTAL_BUILD) / 1.2) : 1;
+
+        // 2. Ultra-faint uniform drafting grid dots inside the 31x22 well (NO mid-well divider line!)
+        var dotSize = Math.max(1, Math.round(dpr));
+        var dotAlpha = 0.045 + 0.035 * postCompleteFade;
+        ctx.fillStyle = "rgba(" + pal.inkRgb + "," + dotAlpha.toFixed(3) + ")";
+        for (var gy = -TOP_ROWS + 1; gy < GRID_H; gy++) {
+          var py = oy + gy * cell;
+          for (var gx = 1; gx < GRID_W; gx++) {
+            ctx.fillRect(ox + gx * cell, py, dotSize, dotSize);
+          }
+        }
+
+        // Partition pieces: strictly <= 1 active piece at any instant!
+        var lockedList = [];
+        var activePiece = null;
+        var nextPiece = null;
+        var lockedCounts = { I: 0, O: 0, T: 0, S: 0, Z: 0, J: 0, L: 0 };
+
+        for (var i = 0; i < pieces.length; i++) {
+          var p = pieces[i];
+          if (t >= p.land) {
+            lockedList.push(p);
+            lockedCounts[p.type]++;
+          } else if (t >= p.spawn && activePiece === null) {
+            activePiece = p;
+            if (i + 1 < pieces.length) nextPiece = pieces[i + 1];
+          } else if (activePiece === null && nextPiece === null) {
+            // Brief 18ms lock gap between piece i-1 locking and piece i spawning
+            nextPiece = p;
+          }
+        }
+
+        // 3. Ghost landing outline & vertical drop trail for the single active falling piece
+        if (activePiece) {
+          var af = getActiveFrame(activePiece, t);
+          var isDropping = af.phase === "drop";
+          var ghostAlpha = isDropping ? 0.3 : 0.18;
+
+          if (isDropping) {
+            var curCells = af.cells;
+            var curMaxY = -Infinity;
+            var curSet = {};
+            for (var ci = 0; ci < curCells.length; ci++) {
+              if (curCells[ci][1] > curMaxY) curMaxY = curCells[ci][1];
+              curSet[curCells[ci][0] + "," + curCells[ci][1]] = true;
+            }
+            // Subtle vertical drop-shaft hairlines connecting falling piece to target ghost
+            var shaftTop = oy + (curMaxY + 1) * cell;
+            var shaftBot = oy + (activePiece.maxY + 1) * cell;
+            if (shaftBot > shaftTop) {
+              ctx.strokeStyle = "rgba(" + pal.inkRgb + ",0.11)";
+              ctx.lineWidth = Math.max(1, Math.round(dpr));
+              ctx.setLineDash([Math.round(3 * dpr), Math.round(3 * dpr)]);
+              ctx.beginPath();
+              ctx.moveTo(ox + activePiece.minX * cell + 0.5, shaftTop);
+              ctx.lineTo(ox + activePiece.minX * cell + 0.5, shaftBot);
+              ctx.moveTo(ox + (activePiece.maxX + 1) * cell - 0.5, shaftTop);
+              ctx.lineTo(ox + (activePiece.maxX + 1) * cell - 0.5, shaftBot);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+
+            // Crisp monochrome 2-row stepped vertical drop trail directly above active cells
+            for (var tr = 1; tr <= 2; tr++) {
+              ctx.fillStyle = "rgba(" + pal.inkRgb + "," + (tr === 1 ? "0.14" : "0.055") + ")";
+              for (var tc = 0; tc < curCells.length; tc++) {
+                var tx = curCells[tc][0];
+                var ty = curCells[tc][1] - tr;
+                if (ty < -TOP_ROWS || curSet[tx + "," + ty]) continue;
+                ctx.fillRect(ox + tx * cell, oy + ty * cell, cell, cell);
+              }
+            }
+          }
+
+          // Crisp dashed monochrome ghost landing outline at exact landing slot
+          ctx.strokeStyle = "rgba(" + pal.inkRgb + "," + ghostAlpha.toFixed(3) + ")";
+          ctx.lineWidth = Math.max(1, Math.round(dpr));
+          ctx.setLineDash([Math.round(3 * dpr), Math.round(2 * dpr)]);
+          drawEdgeListPhys(activePiece.outer, ox, oy, cell);
+          ctx.setLineDash([]);
+        }
+
+        // 4. Draw all locked pieces flush cell-to-cell using authentic 8x8 Game Boy monochrome tiles!
+        for (var lIdx = 0; lIdx < lockedList.length; lIdx++) {
+          var lp = lockedList[lIdx];
+          var age = t - lp.land;
+
+          for (var c = 0; c < lp.cells.length; c++) {
+            var lgx = lp.cells[c][0];
+            var lgy = lp.cells[c][1];
+            var dx = ox + lgx * cell;
+            var dy = oy + lgy * cell;
+            var fuse = fuseFactorAtX(lgx + 0.5, t);
+
+            if (fuse >= 0.99) {
+              // Monolithic fused solid ink block
+              ctx.fillStyle = pal.ink;
+              ctx.fillRect(dx, dy, cell, cell);
+            } else {
+              // Authentic 8x8 Game Boy pixel tile touching flush on exact integer grid!
+              var sprite = tileCache[lp.tileKeys[c]];
+              if (sprite) ctx.drawImage(sprite, dx, dy);
+
+              // Smooth left-to-right fuse overlay when transitioning to solid LBR⅃
+              if (fuse > 0.01) {
+                ctx.fillStyle = "rgba(" + pal.inkRgb + "," + fuse.toFixed(3) + ")";
+                ctx.fillRect(dx, dy, cell, cell);
+              }
+            }
+
+            // Crisp brief lock flash upon impact (first 75ms)
+            if (age >= 0 && age < 0.075) {
+              var flashA = (1 - age / 0.075) * 0.45;
+              ctx.fillStyle = "rgba(" + pal.wellRgb + "," + flashA.toFixed(3) + ")";
+              ctx.fillRect(dx + dpr, dy + dpr, cell - dpr * 2, cell - dpr * 2);
+            }
+          }
+
+          // Crisp monochrome impact outline pulse fading over 160ms
+          if (age >= 0 && age < LOCK_FLASH_DUR) {
+            var fu = age / LOCK_FLASH_DUR;
+            ctx.strokeStyle = "rgba(" + pal.inkRgb + "," + ((1 - fu) * (1 - fu) * 0.65).toFixed(3) + ")";
+            ctx.lineWidth = Math.max(1, Math.round(1.5 * dpr));
+            drawEdgeListPhys(lp.outer, ox, oy, cell);
+          }
+        }
+
+        // 5. Draw the SINGLE active falling tetromino (100% discrete 0°/90°/180°/270°, flush 8x8 GB tiles!)
+        if (activePiece) {
+          var actFrame = getActiveFrame(activePiece, t);
+          var fCells = actFrame.cells;
+          for (var fc = 0; fc < fCells.length; fc++) {
+            var fx = fCells[fc][0];
+            var fy = fCells[fc][1];
+            var tk = getTileKey(activePiece.type, fCells, fc);
+            var bmp = tileCache[tk];
+            if (bmp) {
+              ctx.drawImage(bmp, ox + fx * cell, oy + fy * cell);
+            }
+          }
+        }
+
+        // Update HUD status, NEXT preview box, and active piece tally
+        updateHud(lockedList.length, lockedCounts, activePiece, nextPiece);
+      }
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function updateHud(lockedCount, lockedCounts, activePiece, nextPiece) {
+        drawNextPreview(nextPiece);
+
+        var done = lockedCount === pieces.length;
+        var activeType = activePiece ? activePiece.type : "";
+        var label = done ? "complete" : (state.paused ? "paused" : "building");
+        var key = label + ":" + lockedCount + ":" + activeType;
+        if (key === state.lastStatusKey) return;
+        state.lastStatusKey = key;
+
+        statusDot.classList.toggle("paused", state.paused && !done);
+        btnPause.classList.toggle("is-dim", done);
+        statusText.innerHTML = label + " &middot; <strong>" + pad2(lockedCount) + "</strong>/" + pieces.length;
+
+        var types = ["I", "O", "T", "S", "Z", "J", "L"];
+        for (var i = 0; i < types.length; i++) {
+          var tp = types[i];
+          var node = tallyNodes[tp];
+          if (!node) continue;
+          node.val.textContent = String(lockedCounts[tp]);
+          node.root.classList.toggle("active", tp === activeType);
+        }
+      }
+
+      // Main 60fps loop
+      function tick(ts) {
+        if (state.lastTs === null) state.lastTs = ts;
+        var rawDt = Math.min(0.05, Math.max(0, (ts - state.lastTs) / 1000));
+        state.lastTs = ts;
+
+        if (!state.paused) {
+          state.simTime += rawDt * state.speed;
+        }
+
+        var targetManual = state.showPieces ? 1 : 0;
+        if (state.manualSeamVis !== targetManual) {
+          var step = rawDt / 0.32;
+          if (state.manualSeamVis < targetManual) {
+            state.manualSeamVis = Math.min(targetManual, state.manualSeamVis + step);
+          } else {
+            state.manualSeamVis = Math.max(targetManual, state.manualSeamVis - step);
+          }
+        }
+
+        drawFrame(state.simTime);
+        window.requestAnimationFrame(tick);
+      }
+
+      // Controls
+      function replay() {
+        state.simTime = 0;
+        state.paused = false;
+        state.lastStatusKey = "";
+        state.lastNextKey = "";
+        btnPause.textContent = "pause";
+        btnPause.setAttribute("aria-pressed", "false");
+      }
+
+      function togglePause() {
+        if (state.simTime >= TOTAL_BUILD + HOLD_BEFORE_FUSE + FUSE_DUR) {
+          replay();
+          return;
+        }
+        state.paused = !state.paused;
+        state.lastStatusKey = "";
+        btnPause.textContent = state.paused ? "resume" : "pause";
+        btnPause.setAttribute("aria-pressed", String(state.paused));
+      }
+
+      function setSpeed(mult) {
+        state.speed = mult;
+        speedBtns.forEach(function (b) {
+          var isCur = Number(b.dataset.speed) === mult;
+          b.classList.toggle("is-active", isCur);
+          b.setAttribute("aria-pressed", String(isCur));
+        });
+      }
+
+      function togglePieces() {
+        state.showPieces = !state.showPieces;
+        btnPieces.setAttribute("aria-pressed", String(state.showPieces));
+      }
+
+      function toggleInvert() {
+        state.dark = !state.dark;
+        document.documentElement.setAttribute("data-theme", state.dark ? "dark" : "light");
+        metaThemeColor.setAttribute("content", state.dark ? "#0A0F0C" : "#F6F7F4");
+        btnInvert.setAttribute("aria-pressed", String(state.dark));
+        rebuildTileCache();
+      }
+
+      btnReplay.addEventListener("click", replay);
+      btnPause.addEventListener("click", togglePause);
+      btnPieces.addEventListener("click", togglePieces);
+      btnInvert.addEventListener("click", toggleInvert);
+      speedBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          setSpeed(Number(b.dataset.speed));
+        });
+      });
+
+      canvasWrap.addEventListener("click", function () {
+        if (state.simTime >= TOTAL_BUILD + HOLD_BEFORE_FUSE) {
+          replay();
+        } else {
+          togglePause();
+        }
+      });
+
+      window.addEventListener("keydown", function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+        var tag = ev.target && ev.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (ev.code === "Space") {
+          ev.preventDefault();
+          togglePause();
+        } else if (ev.key === "r" || ev.key === "R") {
+          replay();
+        } else if (ev.key === "p" || ev.key === "P") {
+          togglePieces();
+        } else if (ev.key === "i" || ev.key === "I") {
+          toggleInvert();
+        }
+      });
+
+      var resizeTimer = null;
+      window.addEventListener("resize", function () {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(resizeCanvas, 50);
+      });
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () {
+          resizeCanvas();
+        }).observe(canvasWrap);
+      }
+
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        state.simTime = TOTAL_BUILD + HOLD_BEFORE_FUSE + FUSE_DUR;
+      }
+
+      // Optional URL query state for deterministic preview/inspection
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("pieces") === "1") {
+          state.showPieces = true;
+          state.manualSeamVis = 1;
+          btnPieces.setAttribute("aria-pressed", "true");
+        }
+        if (params.get("invert") === "1") {
+          state.dark = true;
+          document.documentElement.setAttribute("data-theme", "dark");
+          metaThemeColor.setAttribute("content", "#0A0F0C");
+          btnInvert.setAttribute("aria-pressed", "true");
+        }
+        if (params.has("t")) {
+          var tVal = parseFloat(params.get("t"));
+          if (!isNaN(tVal) && tVal >= 0) {
+            state.simTime = tVal;
+            if (params.get("pause") === "1") {
+              state.paused = true;
+              btnPause.textContent = "resume";
+              btnPause.setAttribute("aria-pressed", "true");
+            }
+          }
+        }
+      } catch (e) {}
+
+      resizeCanvas();
+      drawFrame(state.simTime);
+      window.requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

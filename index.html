@@ -31,6 +31,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@900&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    if (new URLSearchParams(location.search).get("tetris") === "1") {
+      document.documentElement.classList.add("tetris-mode");
+    }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -55,6 +60,7 @@
     }
     body {
       margin: 0;
+      overflow-x: clip;
       background: var(--paper);
       color: var(--ink);
       font: 400 14px/1.7 var(--mono);
@@ -121,27 +127,28 @@
       font-size: 13px;
     }
     nav.mainnav a {
-      color: var(--muted);
-      text-decoration: none;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--line-2);
       white-space: nowrap;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
     }
     nav.mainnav a:hover {
       color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--line-2);
-      text-underline-offset: 4px;
+      text-decoration-color: var(--ink);
     }
 
     /* Hero */
     .hero {
       padding: 64px 0 0;
-      container-type: inline-size;
     }
     .hero h1 {
       margin: 0 0 0 -0.055em;
       font-family: var(--sans);
       font-weight: 900;
-      font-size: clamp(140px, 25cqi, 240px);
+      font-size: clamp(140px, calc((100vw - 80px) * 0.25), 240px);
       line-height: 0.82;
       letter-spacing: -0.095em;
       white-space: nowrap;
@@ -151,6 +158,23 @@
       display: inline-block;
       transform: scaleX(-1);
       margin-left: 0.075em;
+    }
+    html.tetris-mode header.top {
+      position: relative;
+      z-index: 2;
+    }
+    html.tetris-mode .hero h1 {
+      position: relative;
+      margin: 0 0 10px 0;
+      max-width: 100%;
+      font-size: 0;
+      line-height: 0;
+      height: min(160px, calc((100vw - 80px) * 10 / 31));
+      color: transparent;
+      user-select: none;
+    }
+    html.tetris-mode .hero h1 .l-rev {
+      color: transparent;
     }
     .hero-def {
       margin: 4px 0 0;
@@ -205,7 +229,9 @@
     }
     .proof-list .p-text {
       color: var(--ink);
+      min-width: 0;
       max-width: 68ch;
+      overflow-wrap: break-word;
     }
 
     /* Actions */
@@ -596,9 +622,13 @@
     @media (max-width: 640px) {
       .page { padding: 0 20px 44px; }
       header.top { flex-wrap: wrap; gap: 12px 18px; padding: 20px 0 16px; }
-      nav.mainnav { gap: 8px 14px; font-size: 12px; }
+      nav.mainnav { gap: 8px 16px; font-size: 12px; }
       .hero { padding-top: 36px; }
-      .hero h1 { font-size: 44cqi; }
+      .hero h1 { font-size: calc((100vw - 40px) * 0.42); }
+      html.tetris-mode .hero h1 {
+        font-size: 0;
+        height: calc((100vw - 40px) * 10 / 31);
+      }
       .hero-tagline { margin-top: 22px; }
       .hero-sub { margin-top: 28px; }
       section.block { margin-top: 52px; padding-top: 28px; }
@@ -929,6 +959,13 @@
         });
       });
     })();
+  </script>
+  <script>
+    if (document.documentElement.classList.contains("tetris-mode")) {
+      var s = document.createElement("script");
+      s.src = "/tetris-logo.js?v=3";
+      document.body.appendChild(s);
+    }
   </script>
   <script defer src="https://sql.engineering/tracking.js" data-key="wk_b2b182534ff5fcc94488554204ec35cb"></script>
 </body>
