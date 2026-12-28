@@ -673,6 +673,7 @@
             <span>Reach us at j@lbrl.engineering</span>
           </a>
           <button type="button" class="copy-btn" data-copy-email>copy email</button>
+          <a class="copy-btn" href="https://x.com/javisantana" target="_blank" rel="noopener noreferrer" data-contact-x>or @javisantana on X &nearr;</a>
         </div>
       </section>
 
@@ -809,7 +810,7 @@
 
       <section class="contact-band" id="contact" data-analytics-section="contact">
         <p class="contact-lead">
-          Working on a hard data problem? Reach us at <a href="mailto:j@lbrl.engineering">j@lbrl.engineering</a>.
+          Working on a hard data problem? Reach us at <a href="mailto:j@lbrl.engineering">j@lbrl.engineering</a> or <a href="https://x.com/javisantana" target="_blank" rel="noopener noreferrer" data-contact-x>@javisantana</a>.
         </p>
         <div class="contact-actions">
           <a class="btn-primary" href="mailto:j@lbrl.engineering">
@@ -817,6 +818,7 @@
             <span>j@lbrl.engineering</span>
           </a>
           <button type="button" class="copy-btn" data-copy-email>copy email</button>
+          <a class="copy-btn" href="https://x.com/javisantana" target="_blank" rel="noopener noreferrer" data-contact-x>@javisantana on X &nearr;</a>
         </div>
       </section>
     </main>
@@ -825,6 +827,7 @@
       <span>&copy; 2026 LBRL.engineering</span>
       <div class="footer-right">
         <a href="mailto:j@lbrl.engineering">j@lbrl.engineering</a>
+        <a href="https://x.com/javisantana" target="_blank" rel="noopener noreferrer" data-contact-x>@javisantana</a>
         <a href="https://sql.engineering" target="_blank" rel="noopener noreferrer">sql.engineering</a>
         <a href="https://javisantana.com" target="_blank" rel="noopener noreferrer">javisantana.com</a>
         <a href="/llms.txt">/llms.txt</a>
@@ -884,6 +887,13 @@
         a.addEventListener("click", function () {
           var sec = a.closest && a.closest("[data-analytics-section]");
           trackEv("email_click", { section: sec ? sec.dataset.analyticsSection : "other" });
+        });
+      });
+
+      document.querySelectorAll("[data-contact-x]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var sec = a.closest && a.closest("[data-analytics-section]");
+          trackEv("x_click", { section: sec ? sec.dataset.analyticsSection : "other" });
         });
       });
 

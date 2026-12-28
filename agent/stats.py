@@ -210,6 +210,7 @@ def empty_analytics(note: str | None = None) -> dict:
         "median_max_progress": None,
         "email_clicks": 0,
         "copy_email": 0,
+        "x_clicks": 0,
         "writing_clicks": 0,
         "llms_clicks": 0,
         "contact_sessions": 0,
@@ -249,6 +250,7 @@ def _format_window(row: dict) -> dict:
         "median_max_progress": round(float(row["median_max_progress"]), 1) if row.get("median_max_progress") is not None else None,
         "email_clicks": int(row.get("email_clicks") or 0),
         "copy_email": int(row.get("copy_email") or 0),
+        "x_clicks": int(row.get("x_clicks") or 0),
         "writing_clicks": int(row.get("writing_clicks") or 0),
         "llms_clicks": int(row.get("llms_clicks") or 0),
         "contact_sessions": int(row.get("contact_sessions") or 0),
@@ -305,9 +307,10 @@ def query_analytics(bucket_arn: str, table: str, region: str, profile: str | Non
             'median_max_progress', quantile_cont(max_progress, 0.5) FILTER (WHERE ev_type = 'end' AND max_progress >= 0),
             'email_clicks', count(*) FILTER (WHERE ev_type = 'email_click'),
             'copy_email', count(*) FILTER (WHERE ev_type = 'copy_email'),
+            'x_clicks', count(*) FILTER (WHERE ev_type = 'x_click'),
             'writing_clicks', count(*) FILTER (WHERE ev_type = 'writing_click'),
             'llms_clicks', count(*) FILTER (WHERE ev_type = 'click' AND href LIKE '%/llms.txt%'),
-            'contact_sessions', count(DISTINCT CASE WHEN ev_type IN ('email_click', 'copy_email') THEN session_id END)
+            'contact_sessions', count(DISTINCT CASE WHEN ev_type IN ('email_click', 'copy_email', 'x_click') THEN session_id END)
           ) AS row_obj
           FROM (
             SELECT 'last_24h' AS win, * FROM ev14 WHERE ts >= now() - INTERVAL 1 DAY
@@ -353,7 +356,7 @@ def query_analytics(bucket_arn: str, table: str, region: str, profile: str | Non
             strftime(date_trunc('day', ts), '%Y-%m-%d') AS day,
             count(DISTINCT session_id) AS sessions,
             count(DISTINCT visitor_id) AS visitors,
-            count(DISTINCT CASE WHEN ev_type IN ('email_click', 'copy_email') THEN session_id END) AS contact
+            count(DISTINCT CASE WHEN ev_type IN ('email_click', 'copy_email', 'x_click') THEN session_id END) AS contact
           FROM ev14 WHERE ts >= now() - INTERVAL 7 DAY
           GROUP BY 1 ORDER BY 1 ASC
         )
@@ -496,7 +499,7 @@ def format_report(digest: dict) -> str:
         lines.append(
             f"Last 24h: {w24['sessions']} sessions, {w24['visitors']} visitors, "
             f"{w24['pageviews']} pageviews, {w24['contact_sessions']} contact actions "
-            f"(email={w24['email_clicks']}, copy={w24['copy_email']}), writing_clicks={w24['writing_clicks']}"
+            f"(email={w24['email_clicks']}, copy={w24['copy_email']}, x={w24['x_clicks']}), writing_clicks={w24['writing_clicks']}"
         )
         lines.append(
             f"Last  7d: {w7['sessions']} sessions (prior 7d: {wp7['sessions']}), "
@@ -506,7 +509,7 @@ def format_report(digest: dict) -> str:
         )
         lines.append(
             f"Intent 7d: email_clicks={w7['email_clicks']}, copy_email={w7['copy_email']}, "
-            f"writing_clicks={w7['writing_clicks']}, llms_clicks={w7['llms_clicks']}"
+            f"x_clicks={w7['x_clicks']}, writing_clicks={w7['writing_clicks']}, llms_clicks={w7['llms_clicks']}"
         )
         if a.get("referrer_channels_7d"):
             ch = ", ".join(f"{c['channel']}={c['sessions']}" for c in a["referrer_channels_7d"])
