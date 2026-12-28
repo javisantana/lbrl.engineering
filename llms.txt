@@ -1,5 +1,7 @@
 # LBRL /leˈbɾel/
 
+*Light-framed, fast, and stubbornly persistent*
+
 **High-performance data engineering**
 
 We'd rather tell you what we've actually built than give you a pitch nobody understands.

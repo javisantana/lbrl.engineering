@@ -153,16 +153,25 @@
       margin-left: 0.14em;
       white-space: nowrap;
     }
-    .hero-tagline {
-      margin: 22px 0 0;
+    .hero-def {
+      margin: 8px 0 0;
       font-family: var(--serif);
       font-style: italic;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .hero-tagline {
+      margin: 28px 0 0;
+      font-family: var(--serif);
+      font-weight: 400;
       font-size: clamp(20px, 2.4vw, 24px);
-      line-height: 1.38;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
       color: var(--ink);
     }
     .hero-sub {
-      margin: 16px 0 0;
+      margin: 10px 0 0;
       max-width: 64ch;
       color: var(--ink-2);
     }
@@ -617,6 +626,7 @@
     <main>
       <section class="hero" data-analytics-section="hero">
         <h1>LBRL <span class="h1-pron" aria-label="pronounced lebrel">/le&#x02C8;b&#x027E;el/</span></h1>
+        <p class="hero-def">Light-framed, fast, and stubbornly persistent</p>
         <p class="hero-tagline">High-performance data engineering</p>
         <p class="hero-sub">
           We&rsquo;d rather tell you what we&rsquo;ve actually built than give you a pitch nobody understands.
