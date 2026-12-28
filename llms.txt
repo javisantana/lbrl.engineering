@@ -1,8 +1,8 @@
-# LBRL /leˈbɾel/
+# LBRL
 
-*Light-framed, fast, and stubbornly persistent*
+*/leˈbɾel/ — Light-framed, fast, and stubbornly persistent*
 
-**High-performance data engineering**
+**An independent data engineering lab solving hard production problems while building the next generation data infrastructure.**
 
 We'd rather tell you what we've actually built than give you a pitch nobody understands.
 

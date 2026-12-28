@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F6F7F4">
-  <title>LBRL /leˈbɾel/ — High-performance data engineering</title>
-  <meta name="description" content="High-performance data engineering. We design and build real-time data infrastructure, optimize ClickHouse and data workloads, and build agents that work directly on your data stack.">
+  <title>LBRL /leˈbɾel/ — Independent data engineering lab</title>
+  <meta name="description" content="LBRL (/leˈbɾel/) — Light-framed, fast, and stubbornly persistent. An independent data engineering lab solving hard production problems while building the next generation data infrastructure.">
   <link rel="canonical" href="https://lbrl.engineering/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate" type="text/markdown" href="/llms.txt">
   <link rel="index" href="/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LBRL.engineering">
-  <meta property="og:title" content="LBRL /leˈbɾel/ — High-performance data engineering">
-  <meta property="og:description" content="We'd rather tell you what we've actually built than give you a pitch nobody understands. Real-time data infrastructure, workload optimization, and data-stack agents.">
+  <meta property="og:title" content="LBRL /leˈbɾel/ — Independent data engineering lab">
+  <meta property="og:description" content="Light-framed, fast, and stubbornly persistent. An independent data engineering lab solving hard production problems while building the next generation data infrastructure.">
   <meta property="og:url" content="https://lbrl.engineering/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="LBRL /leˈbɾel/ — High-performance data engineering">
-  <meta name="twitter:description" content="High-performance data engineering. Real-time data infrastructure, ClickHouse & workload optimization, and agents on your data stack.">
+  <meta name="twitter:title" content="LBRL /leˈbɾel/ — Independent data engineering lab">
+  <meta name="twitter:description" content="Light-framed, fast, and stubbornly persistent. An independent data engineering lab solving hard production problems while building the next generation data infrastructure.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -25,12 +25,12 @@
     "name": "LBRL.engineering",
     "url": "https://lbrl.engineering/",
     "email": "mailto:j@lbrl.engineering",
-    "description": "High-performance data engineering. Design and build high-performance data infrastructure, optimize existing data workloads and infra costs, and build agents that work directly on your data stack."
+    "description": "An independent data engineering lab solving hard production problems while building the next generation data infrastructure."
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@900&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -43,6 +43,7 @@
       --line: #E3E6E1;
       --line-2: #C9CEC7;
       --ok: #1E6F49;
+      --sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
@@ -134,44 +135,45 @@
     /* Hero */
     .hero {
       padding: 64px 0 0;
+      container-type: inline-size;
     }
     .hero h1 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(34px, 5.6vw, 64px);
-      line-height: 1.05;
-      letter-spacing: -0.025em;
+      margin: 0 0 0 -0.055em;
+      font-family: var(--sans);
+      font-weight: 900;
+      font-size: clamp(140px, 25cqi, 240px);
+      line-height: 0.82;
+      letter-spacing: -0.095em;
       color: var(--ink);
     }
-    .hero h1 .h1-pron {
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-weight: 400;
-      font-size: clamp(16px, 2vw, 22px);
-      letter-spacing: 0.01em;
-      color: var(--muted);
-      margin-left: 0.14em;
-      white-space: nowrap;
-    }
     .hero-def {
-      margin: 8px 0 0;
+      margin: 4px 0 0;
       font-family: var(--serif);
       font-style: italic;
-      font-size: clamp(17px, 2vw, 20px);
-      line-height: 1.4;
+      font-size: 15px;
+      line-height: 1.45;
       color: var(--muted);
     }
+    .hero-def .pron {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      margin-right: 0.45em;
+    }
     .hero-tagline {
-      margin: 52px 0 0;
+      margin: 26px 0 0;
+      max-width: 58ch;
+      text-wrap: balance;
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(20px, 2.4vw, 24px);
-      line-height: 1.35;
+      font-size: clamp(20px, 2.4vw, 25px);
+      line-height: 1.32;
       letter-spacing: -0.015em;
       color: var(--ink);
     }
     .hero-sub {
-      margin: 10px 0 0;
+      margin: 36px 0 0;
       max-width: 64ch;
       color: var(--ink-2);
     }
@@ -179,7 +181,7 @@
     /* Track-record proof list */
     .proof-list {
       list-style: none;
-      margin: 36px 0 0;
+      margin: 24px 0 0;
       padding: 0;
       border-top: 1px solid var(--ink);
     }
@@ -590,9 +592,10 @@
       .page { padding: 0 20px 44px; }
       header.top { flex-wrap: wrap; gap: 12px 18px; padding: 20px 0 16px; }
       nav.mainnav { gap: 8px 14px; font-size: 12px; }
-      .hero { padding-top: 40px; }
-      .hero h1 { font-size: clamp(32px, 9.5vw, 44px); }
-      .hero-tagline { margin-top: 36px; }
+      .hero { padding-top: 36px; }
+      .hero h1 { font-size: 44.5cqi; }
+      .hero-tagline { margin-top: 22px; }
+      .hero-sub { margin-top: 28px; }
       section.block { margin-top: 52px; padding-top: 28px; }
       .proof-list li { grid-template-columns: 3.5ch minmax(0, 1fr); gap: 6px 14px; }
       .belief-list li { grid-template-columns: 3.5ch minmax(0, 1fr); gap: 6px 14px; }
@@ -626,9 +629,9 @@
 
     <main>
       <section class="hero" data-analytics-section="hero">
-        <h1>LBRL <span class="h1-pron" aria-label="pronounced lebrel">/le&#x02C8;b&#x027E;el/</span></h1>
-        <p class="hero-def">Light-framed, fast, and stubbornly persistent</p>
-        <p class="hero-tagline">High-performance data engineering</p>
+        <h1>LBRL</h1>
+        <p class="hero-def"><span class="pron" aria-label="pronounced lebrel">/le&#x02C8;b&#x027E;el/</span> &mdash; Light-framed, fast, and stubbornly persistent</p>
+        <p class="hero-tagline">An independent data engineering lab solving hard production problems while building the next generation data infrastructure.</p>
         <p class="hero-sub">
           We&rsquo;d rather tell you what we&rsquo;ve actually built than give you a pitch nobody understands.
         </p>
