@@ -22,17 +22,24 @@ We'd rather tell you what we've actually built than give you a pitch nobody unde
 - Every byte/dollar counts.
 - Waiting for an answer is not acceptable.
 
+## Who
+
+**Javi Santana** — Founder & Principal Architect. 20+ years setting technical direction on high-performance data infrastructure and leading the engineering and forward-deployed data teams that run it in production.
+
+- **Tinybird (2018–)** — Co-founder. Built the real-time data platform, led the FDE and data engineering teams, then ran the company as CEO.
+- **CARTO (2012–2018)** — Founding engineer to CTO. Built and led engineering on geospatial data infrastructure (hundreds of Postgres clusters), 0 to $8M ARR.
+
+Links: https://javisantana.com · https://x.com/javisantana · https://github.com/javisantana · https://www.linkedin.com/in/javisantana
+
 ## Some things we wrote
 
 - [I've operated petabyte-scale ClickHouse clusters for 5 years](https://www.tinybird.co/blog/what-i-learned-operating-clickhouse)
 - [Why we maintain a ClickHouse fork at Tinybird](https://www.tinybird.co/blog/why-we-maintain-a-clickhouse-fork-at-tinybird)
 - [How to ingest 1 billion rows per second in ClickHouse](https://www.tinybird.co/blog/1b-rows-per-second-clickhouse)
-- [Flink's 95% problem](https://www.tinybird.co/blog/flink-is-95-problem)
 - [How we processed 12 trillion rows during Black Friday](https://www.tinybird.co/blog/how-we-setup-real-time-analytics-service-to-process-12-trillion-rows-during-black-friday)
 - [Learnings after 4 years working with +50 companies on data engineering projects](https://javisantana.com/2024/11/30/learnings-after-4-years-data-eng.html)
 - [Principles of data engineering](https://javisantana.com/fastdata/principles-of-data-engineering.html)
 - [40 things I learned about data](https://javisantana.com/fastdata/40-things-I-learned-about-data.html)
-- [Building a simple SQL Agent from Scratch](https://javisantana.com/2025/01/25/sql-agent.html)
 
 ---
 

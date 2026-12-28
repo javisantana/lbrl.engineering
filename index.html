@@ -305,6 +305,118 @@
       line-height: 1.65;
       color: var(--ink-2);
     }
+    .service-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .service-foot:hover {
+      color: var(--ink);
+    }
+    .service-foot .sf-label {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line-2);
+      transition: text-decoration-color 0.15s ease;
+    }
+    .service-foot:hover .sf-label {
+      text-decoration-color: var(--ink);
+    }
+    .section-foot {
+      margin: 18px 0 0;
+      max-width: 68ch;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Who section (sql.engineering 2-col grid + crisp ledger rows) */
+    .who-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 32px 56px;
+      align-items: start;
+    }
+    .who-lead h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(22px, 2.5vw, 28px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .who-lead .who-title {
+      margin: 4px 0 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .who-lead p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink-2);
+      max-width: 44ch;
+    }
+    .who-links {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 12px;
+    }
+    .who-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .who-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--line-2);
+      text-underline-offset: 3px;
+    }
+    .who-history {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+    .who-history li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .who-history .wh-org {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .who-history .wh-years {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .who-history .wh-role {
+      grid-column: 1 / -1;
+      margin: 2px 0 0;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
 
     /* What we believe (editorial numbered statements) */
     .belief-list {
@@ -456,6 +568,7 @@
 
     @media (max-width: 860px) {
       .service-grid { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: 1fr; gap: 28px; }
     }
 
     @media (max-width: 640px) {
@@ -489,6 +602,7 @@
       <nav class="mainnav" aria-label="Sections">
         <a href="#what-we-do">what we do</a>
         <a href="#what-we-believe">what we believe</a>
+        <a href="#who">who</a>
         <a href="#writing">writing</a>
         <a href="#contact">contact</a>
       </nav>
@@ -505,15 +619,15 @@
         <ul class="proof-list">
           <li>
             <span class="p-no">01</span>
-            <span class="p-text">Built and ran one of the largest ClickHouse deployments in production (at Tinybird), including maintaining a private fork.</span>
+            <span class="p-text">Built and ran one of the <a href="https://www.tinybird.co/blog/what-i-learned-operating-clickhouse" target="_blank" rel="noopener noreferrer" data-writing-link>largest ClickHouse deployments in production</a> (at Tinybird), including <a href="https://www.tinybird.co/blog/why-we-maintain-a-clickhouse-fork-at-tinybird" target="_blank" rel="noopener noreferrer" data-writing-link>maintaining a private fork</a>.</span>
           </li>
           <li>
             <span class="p-no">02</span>
-            <span class="p-text">Operated real-time production workloads for Vercel, Canva, Inditex, and other large-scale teams.</span>
+            <span class="p-text">Operated <a href="https://www.tinybird.co/blog/how-we-setup-real-time-analytics-service-to-process-12-trillion-rows-during-black-friday" target="_blank" rel="noopener noreferrer" data-writing-link>real-time production workloads</a> for Vercel, Canva, Inditex, and other large-scale teams.</span>
           </li>
           <li>
             <span class="p-no">03</span>
-            <span class="p-text">Moved hundreds of customers from batch pipelines to real-time data processing.</span>
+            <span class="p-text">Moved hundreds of customers from <a href="https://javisantana.com/2024/11/30/learnings-after-4-years-data-eng.html" target="_blank" rel="noopener noreferrer" data-writing-link>batch pipelines to real-time data processing</a>.</span>
           </li>
         </ul>
       </section>
@@ -528,16 +642,28 @@
             <span class="service-no">01</span>
             <h3 class="service-title">Design and build high-performance data infrastructure.</h3>
             <p class="service-desc">Call us if you want to move off a batch pipeline and don&rsquo;t know where to start.</p>
+            <a class="service-foot" href="https://www.tinybird.co/blog/1b-rows-per-second-clickhouse" target="_blank" rel="noopener noreferrer" data-writing-link>
+              <span class="sf-label">read: 1B rows/s in ClickHouse</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
           </article>
           <article class="service-card">
             <span class="service-no">02</span>
             <h3 class="service-title">Optimize existing data workloads and infra costs.</h3>
             <p class="service-desc">We&rsquo;re paid a percentage of what we save you. Call us if your ClickHouse bill is growing fast.</p>
+            <a class="service-foot" href="https://www.tinybird.co/blog/what-i-learned-operating-clickhouse" target="_blank" rel="noopener noreferrer" data-writing-link>
+              <span class="sf-label">read: 5 years of ClickHouse</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
           </article>
           <article class="service-card">
             <span class="service-no">03</span>
             <h3 class="service-title">Build agents that work directly on your data stack</h3>
-            <p class="service-desc">to handle design, query and storage optimization, and day-to-day complexity.</p>
+            <p class="service-desc">to handle design, <a href="https://x.com/javisantana/status/2018937254123548702" target="_blank" rel="noopener noreferrer" data-writing-link>query</a> and <a href="https://x.com/javisantana/status/2132747618996363451" target="_blank" rel="noopener noreferrer" data-writing-link>storage optimization</a>, and <a href="https://x.com/javisantana/status/2082355275277742336" target="_blank" rel="noopener noreferrer" data-writing-link>day-to-day complexity</a>.</p>
+            <a class="service-foot" href="https://x.com/javisantana/status/2130921145843032486" target="_blank" rel="noopener noreferrer" data-writing-link>
+              <span class="sf-label">read: ad-hoc engines + agents</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
           </article>
         </div>
 
@@ -577,19 +703,56 @@
             <span class="belief-text">Waiting for an answer is not acceptable.</span>
           </li>
         </ol>
+        <p class="section-foot">
+          Expanded in <a href="https://javisantana.com/fastdata/principles-of-data-engineering.html" target="_blank" rel="noopener noreferrer" data-writing-link>Principles of data engineering &nearr;</a> and <a href="https://javisantana.com/fastdata/40-things-I-learned-about-data.html" target="_blank" rel="noopener noreferrer" data-writing-link>40 things I learned about data &nearr;</a>.
+        </p>
+      </section>
+
+      <section class="block" id="who" data-analytics-section="who">
+        <div class="sec-head">
+          <h2>Who</h2>
+          <span class="sec-idx">03 / who</span>
+        </div>
+        <div class="who-grid">
+          <div class="who-lead">
+            <h3>Javi Santana</h3>
+            <p class="who-title">Founder &amp; Principal Architect</p>
+            <p>
+              20+ years setting technical direction on high-performance data infrastructure and leading the engineering and <a href="https://javisantana.com/fde/en/" target="_blank" rel="noopener noreferrer" data-writing-link>forward-deployed data teams</a> that run it in production.
+            </p>
+            <div class="who-links">
+              <a href="https://javisantana.com" target="_blank" rel="noopener noreferrer">javisantana.com &nearr;</a>
+              <a href="https://x.com/javisantana" target="_blank" rel="noopener noreferrer">x.com/javisantana &nearr;</a>
+              <a href="https://github.com/javisantana" target="_blank" rel="noopener noreferrer">github &nearr;</a>
+              <a href="https://www.linkedin.com/in/javisantana" target="_blank" rel="noopener noreferrer">linkedin &nearr;</a>
+            </div>
+          </div>
+          <ul class="who-history">
+            <li>
+              <span class="wh-org">Tinybird</span>
+              <span class="wh-years">2018&ndash;</span>
+              <p class="wh-role">Co-founder. Built the real-time data platform, led the FDE and data engineering teams, then ran the company as CEO.</p>
+            </li>
+            <li>
+              <span class="wh-org">CARTO</span>
+              <span class="wh-years">2012&ndash;2018</span>
+              <p class="wh-role">Founding engineer to CTO. Built and led engineering on geospatial data infrastructure (hundreds of Postgres clusters), 0 to $8M ARR.</p>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section class="block" id="writing" data-analytics-section="writing">
         <div class="sec-head">
           <h2>Some things we wrote</h2>
-          <span class="sec-idx">03 / writing</span>
+          <span class="sec-idx">04 / writing</span>
         </div>
         <ol class="guide-list">
           <li>
             <a class="guide-row" href="https://www.tinybird.co/blog/what-i-learned-operating-clickhouse" target="_blank" rel="noopener noreferrer">
               <span class="g-no">01</span>
               <span class="g-title">I&rsquo;ve operated petabyte-scale ClickHouse clusters for 5 years</span>
-              <span class="g-cta">tinybird.co &nearr;</span>
+              <span class="g-cta">clickhouse &middot; tinybird.co &nearr;</span>
               <p class="g-desc">Lessons on architecture, storage, upgrades, testing, costs, and ingestion from running huge ClickHouse clusters in production.</p>
             </a>
           </li>
@@ -597,7 +760,7 @@
             <a class="guide-row" href="https://www.tinybird.co/blog/why-we-maintain-a-clickhouse-fork-at-tinybird" target="_blank" rel="noopener noreferrer">
               <span class="g-no">02</span>
               <span class="g-title">Why we maintain a ClickHouse fork at Tinybird</span>
-              <span class="g-cta">tinybird.co &nearr;</span>
+              <span class="g-cta">clickhouse &middot; tinybird.co &nearr;</span>
               <p class="g-desc">Why we kept a private fork alongside upstream open-source contributions to hit production scale and reliability targets.</p>
             </a>
           </li>
@@ -605,56 +768,40 @@
             <a class="guide-row" href="https://www.tinybird.co/blog/1b-rows-per-second-clickhouse" target="_blank" rel="noopener noreferrer">
               <span class="g-no">03</span>
               <span class="g-title">How to ingest 1 billion rows per second in ClickHouse</span>
-              <span class="g-cta">tinybird.co &nearr;</span>
+              <span class="g-cta">performance &middot; tinybird.co &nearr;</span>
               <p class="g-desc">Breaking down cluster topology, sharding, and throughput math to reach 1B rows/s ingestion on open-source ClickHouse.</p>
             </a>
           </li>
           <li>
-            <a class="guide-row" href="https://www.tinybird.co/blog/flink-is-95-problem" target="_blank" rel="noopener noreferrer">
-              <span class="g-no">04</span>
-              <span class="g-title">Flink&rsquo;s 95% problem</span>
-              <span class="g-cta">tinybird.co &nearr;</span>
-              <p class="g-desc">Why most real-time problems don&rsquo;t need academic-level streaming complexity&mdash;and simpler architectures that hold up in production.</p>
-            </a>
-          </li>
-          <li>
             <a class="guide-row" href="https://www.tinybird.co/blog/how-we-setup-real-time-analytics-service-to-process-12-trillion-rows-during-black-friday" target="_blank" rel="noopener noreferrer">
-              <span class="g-no">05</span>
+              <span class="g-no">04</span>
               <span class="g-title">How we processed 12 trillion rows during Black Friday</span>
-              <span class="g-cta">tinybird.co &nearr;</span>
+              <span class="g-cta">real-time &middot; tinybird.co &nearr;</span>
               <p class="g-desc">Data architecture, query optimization, and load balancing behind 650B+ ingested rows and 12T rows scanned in real time.</p>
             </a>
           </li>
           <li>
             <a class="guide-row" href="https://javisantana.com/2024/11/30/learnings-after-4-years-data-eng.html" target="_blank" rel="noopener noreferrer">
-              <span class="g-no">06</span>
+              <span class="g-no">05</span>
               <span class="g-title">Learnings after 4 years working with +50 companies on data engineering projects</span>
-              <span class="g-cta">javisantana.com &nearr;</span>
+              <span class="g-cta">real-time &middot; javisantana.com &nearr;</span>
               <p class="g-desc">Practical lessons from moving teams off slow batch pipelines onto sub-second, high-performance data systems at lower cost.</p>
             </a>
           </li>
           <li>
             <a class="guide-row" href="https://javisantana.com/fastdata/principles-of-data-engineering.html" target="_blank" rel="noopener noreferrer">
-              <span class="g-no">07</span>
+              <span class="g-no">06</span>
               <span class="g-title">Principles of data engineering</span>
-              <span class="g-cta">javisantana.com &nearr;</span>
+              <span class="g-cta">principles &middot; javisantana.com &nearr;</span>
               <p class="g-desc">Why data must serve a purpose, analysis must be quick, feedback instantaneous, and metadata matters as much as data.</p>
             </a>
           </li>
           <li>
             <a class="guide-row" href="https://javisantana.com/fastdata/40-things-I-learned-about-data.html" target="_blank" rel="noopener noreferrer">
-              <span class="g-no">08</span>
+              <span class="g-no">07</span>
               <span class="g-title">40 things I learned about data</span>
-              <span class="g-cta">javisantana.com &nearr;</span>
+              <span class="g-cta">principles &middot; javisantana.com &nearr;</span>
               <p class="g-desc">Twenty years of notes on data modeling, formats, indexing, and why the fastest data is the data you don&rsquo;t read.</p>
-            </a>
-          </li>
-          <li>
-            <a class="guide-row" href="https://javisantana.com/2025/01/25/sql-agent.html" target="_blank" rel="noopener noreferrer">
-              <span class="g-no">09</span>
-              <span class="g-title">Building a simple SQL Agent from Scratch</span>
-              <span class="g-cta">javisantana.com &nearr;</span>
-              <p class="g-desc">Stripping away frameworks to build a minimal loop that writes, runs, and fixes SQL directly against a database.</p>
             </a>
           </li>
         </ol>
@@ -740,12 +887,14 @@
         });
       });
 
-      document.querySelectorAll(".guide-row").forEach(function (a) {
+      document.querySelectorAll(".guide-row, [data-writing-link]").forEach(function (a) {
         a.addEventListener("click", function () {
-          var titleEl = a.querySelector(".g-title");
+          var titleEl = a.querySelector(".g-title, .sf-label");
+          var sec = a.closest && a.closest("[data-analytics-section]");
           trackEv("writing_click", {
-            title: titleEl ? titleEl.textContent.trim() : "",
-            url: a.href
+            title: (titleEl ? titleEl.textContent : a.textContent).trim(),
+            url: a.href,
+            section: sec ? sec.dataset.analyticsSection : "other"
           });
         });
       });

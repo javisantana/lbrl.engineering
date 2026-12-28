@@ -515,7 +515,7 @@ def format_report(digest: dict) -> str:
             refs = ", ".join(f"{r['referrer']} ({r['sessions']})" for r in a["top_referrers_7d"][:5])
             lines.append(f"Referrers (7d): {refs}")
         if a.get("section_funnel_7d"):
-            order = {"hero": 1, "what-we-do": 2, "what-we-believe": 3, "writing": 4, "contact": 5, "footer": 6}
+            order = {"hero": 1, "what-we-do": 2, "what-we-believe": 3, "who": 4, "writing": 5, "contact": 6, "footer": 7}
             fun = sorted(a["section_funnel_7d"], key=lambda s: order.get(s["section"], 99))
             lines.append("Funnel (7d): " + " -> ".join(f"{s['section']}({s['sessions']})" for s in fun))
         if a.get("top_writing_clicks_7d"):
