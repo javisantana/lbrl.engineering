@@ -29,7 +29,7 @@ We'd rather tell you what we've actually built than give you a pitch nobody unde
 - **Tinybird (2018–)** — Co-founder. Built the real-time data platform, led the FDE and data engineering teams, then ran the company as CEO.
 - **CARTO (2012–2018)** — Founding engineer to CTO. Built and led engineering on geospatial data infrastructure (hundreds of Postgres clusters), 0 to $8M ARR.
 
-Links: https://javisantana.com · https://x.com/javisantana · https://github.com/javisantana · https://www.linkedin.com/in/javisantana
+Links: https://javisantana.com · https://x.com/javisantana · https://www.linkedin.com/in/javisantana
 
 ## Some things we wrote
 

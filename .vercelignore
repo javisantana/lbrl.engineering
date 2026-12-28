@@ -1,6 +1,0 @@
-.git
-.gitignore
-.env*
-.DS_Store
-agent
-agent/**
