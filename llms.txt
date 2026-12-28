@@ -16,11 +16,10 @@ We'd rather tell you what we've actually built than give you a pitch nobody unde
 
 ## What we believe
 
-- Data is software—like DNA, it carries its own instructions.
 - Data must serve a purpose.
-- Data about data is as important as data.
-- Every byte/dollar counts.
-- Waiting for an answer is not acceptable.
+- Fundamentals first, technology second.
+- Latency is a design bug.
+- Every byte/CPU cycle counts.
 
 ## Who
 
