@@ -439,7 +439,7 @@ def collect_digest(skip_s3: bool = False) -> dict:
 
     probes = [
         curl_probe("home", "https://lbrl.engineering/", expect_substring=write_key or "sql.engineering/tracking.js"),
-        curl_probe("llms", "https://lbrl.engineering/llms.txt", expect_substring="LBRL.engineering"),
+        curl_probe("llms", "https://lbrl.engineering/llms.txt", expect_substring="LBRL"),
         curl_probe("tracker", "https://sql.engineering/tracking.js"),
     ]
     source = check_source_health(source_id, api_key)
